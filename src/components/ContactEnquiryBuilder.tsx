@@ -149,18 +149,21 @@ export function ContactEnquiryBuilder() {
     }
   };
 
+  const inputClass =
+    "w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:outline-none";
+
   return (
     <div
       id="quote"
-      className="rounded-3xl border border-[#e7e1d6] bg-white p-6 shadow-[0_18px_50px_rgba(14,34,69,0.06)] sm:p-8 lg:p-10"
+      className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)] sm:p-8 lg:p-10"
     >
       {/* Header & Step Progress */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-center">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#d4892a]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--secondary)]">
             Step {step} of 3
           </span>
-          <h3 className="mt-1 text-2xl font-bold tracking-tight text-[#0e2245]">
+          <h3 className="mt-1 text-2xl font-bold tracking-tight text-[var(--primary)]">
             Plan Your Digital Project
           </h3>
         </div>
@@ -174,12 +177,12 @@ export function ContactEnquiryBuilder() {
               key={s.num}
               type="button"
               onClick={() => setStep(s.num as 1 | 2 | 3)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                 step === s.num
-                  ? "bg-[#0e2245] text-white"
+                  ? "bg-[var(--primary)] text-[var(--bg)]"
                   : step > s.num
-                  ? "bg-emerald-50 text-emerald-800"
-                  : "bg-[#faf8f4] text-[#64748b]"
+                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                  : "border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)]"
               }`}
             >
               <span>0{s.num}</span>
@@ -190,14 +193,14 @@ export function ContactEnquiryBuilder() {
       </div>
 
       {error && (
-        <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">
+        <div className="mt-5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 dark:text-rose-300">
           {error}
         </div>
       )}
 
       {submittedNotice && (
-        <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
-          <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700" />
+        <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-800 dark:text-emerald-300">
+          <CheckCircle2 className="h-5 w-5 shrink-0" />
           <span>{submittedNotice}</span>
         </div>
       )}
@@ -206,17 +209,17 @@ export function ContactEnquiryBuilder() {
       {step === 1 && (
         <div className="mt-7 space-y-5">
           <div>
-            <h4 className="text-lg font-semibold text-[#0e2245]">
+            <h4 className="text-lg font-semibold text-[var(--primary)]">
               Who are we speaking with?
             </h4>
-            <p className="text-sm text-[#64748b]">
+            <p className="text-sm text-[var(--text-muted)]">
               Tell us how to reach you. Required fields are marked with *.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#364763]">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Full Name *
               </label>
               <input
@@ -224,11 +227,11 @@ export function ContactEnquiryBuilder() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Rajesh Sharma"
-                className="w-full rounded-xl border border-[#dfd8cc] bg-[#faf8f4]/60 px-4 py-3 text-sm text-[#0e2245] focus:border-[#1e4ed8] focus:bg-white focus:outline-none"
+                className={inputClass}
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#364763]">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Phone / WhatsApp *
               </label>
               <input
@@ -236,11 +239,11 @@ export function ContactEnquiryBuilder() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98XXX XXXXX"
-                className="w-full rounded-xl border border-[#dfd8cc] bg-[#faf8f4]/60 px-4 py-3 text-sm text-[#0e2245] focus:border-[#1e4ed8] focus:bg-white focus:outline-none"
+                className={inputClass}
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#364763]">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Email Address
               </label>
               <input
@@ -248,11 +251,11 @@ export function ContactEnquiryBuilder() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="w-full rounded-xl border border-[#dfd8cc] bg-[#faf8f4]/60 px-4 py-3 text-sm text-[#0e2245] focus:border-[#1e4ed8] focus:bg-white focus:outline-none"
+                className={inputClass}
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#364763]">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Business / Brand Name
               </label>
               <input
@@ -260,13 +263,13 @@ export function ContactEnquiryBuilder() {
                 value={business}
                 onChange={(e) => setBusiness(e.target.value)}
                 placeholder="Your company name"
-                className="w-full rounded-xl border border-[#dfd8cc] bg-[#faf8f4]/60 px-4 py-3 text-sm text-[#0e2245] focus:border-[#1e4ed8] focus:bg-white focus:outline-none"
+                className={inputClass}
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#364763]">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Your City / Country
             </label>
             <input
@@ -274,7 +277,7 @@ export function ContactEnquiryBuilder() {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="e.g. Ajmer, Jaipur, Delhi, Dubai"
-              className="w-full rounded-xl border border-[#dfd8cc] bg-[#faf8f4]/60 px-4 py-3 text-sm text-[#0e2245] focus:border-[#1e4ed8] focus:bg-white focus:outline-none"
+              className={inputClass}
             />
           </div>
         </div>
@@ -285,10 +288,10 @@ export function ContactEnquiryBuilder() {
         <div className="mt-7 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 className="text-lg font-semibold text-[#0e2245]">
+              <h4 className="text-lg font-semibold text-[var(--primary)]">
                 Which services are you interested in?
               </h4>
-              <p className="text-sm text-[#64748b]">
+              <p className="text-sm text-[var(--text-muted)]">
                 Select one or multiple services ({selectedServices.length}{" "}
                 selected).
               </p>
@@ -297,7 +300,7 @@ export function ContactEnquiryBuilder() {
               <button
                 type="button"
                 onClick={() => setSelectedServices([])}
-                className="text-xs font-semibold text-[#1e4ed8] hover:underline"
+                className="text-xs font-semibold text-[var(--accent)] hover:underline"
               >
                 Clear selection
               </button>
@@ -312,23 +315,25 @@ export function ContactEnquiryBuilder() {
                   key={svc.id}
                   type="button"
                   onClick={() => toggleService(svc.id)}
-                  className={`flex items-start justify-between rounded-xl border p-3.5 text-left transition ${
+                  className={`flex items-start justify-between rounded-xl border p-3.5 text-left ${
                     selected
-                      ? "border-[#1e4ed8] bg-[#eff4ff] ring-1 ring-[#1e4ed8]"
-                      : "border-[#e7e1d6] bg-[#faf8f4]/60 hover:border-[#0e2245]"
+                      ? "border-[var(--accent)] bg-[var(--accent)]/10 ring-1 ring-[var(--accent)]"
+                      : "border-[var(--border)] bg-[var(--bg)] hover:border-[var(--primary)]"
                   }`}
                 >
                   <div>
-                    <p className="text-sm font-semibold text-[#0e2245]">
+                    <p className="text-sm font-semibold text-[var(--primary)]">
                       {svc.id}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#64748b]">{svc.sub}</p>
+                    <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                      {svc.sub}
+                    </p>
                   </div>
                   <span
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                       selected
-                        ? "border-[#1e4ed8] bg-[#1e4ed8] text-white"
-                        : "border-slate-300 bg-white"
+                        ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                        : "border-[var(--border)] bg-[var(--surface)]"
                     }`}
                   >
                     {selected && <Check className="h-3 w-3" />}
@@ -344,23 +349,23 @@ export function ContactEnquiryBuilder() {
       {step === 3 && (
         <div className="mt-7 space-y-5">
           <div>
-            <h4 className="text-lg font-semibold text-[#0e2245]">
+            <h4 className="text-lg font-semibold text-[var(--primary)]">
               Tell us about the project
             </h4>
-            <p className="text-sm text-[#64748b]">
+            <p className="text-sm text-[var(--text-muted)]">
               Help us understand your budget, timeline, and objectives.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#364763]">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Estimated Budget
               </label>
               <select
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
-                className="w-full rounded-xl border border-[#dfd8cc] bg-[#faf8f4]/60 px-4 py-3 text-sm text-[#0e2245] focus:border-[#1e4ed8] focus:bg-white focus:outline-none"
+                className={inputClass}
               >
                 {budgetRanges.map((b) => (
                   <option key={b} value={b}>
@@ -370,13 +375,13 @@ export function ContactEnquiryBuilder() {
               </select>
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#364763]">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Expected Timeline
               </label>
               <select
                 value={timeline}
                 onChange={(e) => setTimeline(e.target.value)}
-                className="w-full rounded-xl border border-[#dfd8cc] bg-[#faf8f4]/60 px-4 py-3 text-sm text-[#0e2245] focus:border-[#1e4ed8] focus:bg-white focus:outline-none"
+                className={inputClass}
               >
                 {timelines.map((t) => (
                   <option key={t} value={t}>
@@ -388,7 +393,7 @@ export function ContactEnquiryBuilder() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#364763]">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Current Website / Reference URL
             </label>
             <input
@@ -396,12 +401,12 @@ export function ContactEnquiryBuilder() {
               value={referenceUrl}
               onChange={(e) => setReferenceUrl(e.target.value)}
               placeholder="https://yourwebsite.com"
-              className="w-full rounded-xl border border-[#dfd8cc] bg-[#faf8f4]/60 px-4 py-3 text-sm text-[#0e2245] focus:border-[#1e4ed8] focus:bg-white focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#364763]">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Project Requirements
             </label>
             <textarea
@@ -409,16 +414,16 @@ export function ContactEnquiryBuilder() {
               value={requirements}
               onChange={(e) => setRequirements(e.target.value)}
               placeholder="Describe what you want to build, improve, or promote..."
-              className="w-full rounded-xl border border-[#dfd8cc] bg-[#faf8f4]/60 px-4 py-3 text-sm text-[#0e2245] focus:border-[#1e4ed8] focus:bg-white focus:outline-none"
+              className={inputClass}
             />
           </div>
 
-          <label className="flex items-start gap-2.5 text-xs text-[#475569]">
+          <label className="flex items-start gap-2.5 text-xs text-[var(--text-muted)]">
             <input
               type="checkbox"
               checked={agreed}
               onChange={(e) => setAgreed(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#1e4ed8]"
+              className="mt-0.5 h-4 w-4 rounded border-[var(--border)] accent-[var(--accent)]"
             />
             <span>
               I agree to be contacted by SAB KA HUB DIGITAL WORLD regarding this
@@ -429,13 +434,13 @@ export function ContactEnquiryBuilder() {
       )}
 
       {/* Navigation & Submit Controls */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-6">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6">
         <div>
           {step > 1 && (
             <button
               type="button"
               onClick={() => setStep((prev) => (prev - 1) as 1 | 2)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#dfd8cc] bg-white px-5 py-2.5 text-sm font-semibold text-[#0e2245] transition hover:bg-[#faf8f4]"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-5 py-2.5 text-sm font-semibold text-[var(--primary)] hover:border-[var(--accent)]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back
@@ -448,7 +453,7 @@ export function ContactEnquiryBuilder() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0e2245] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1e4ed8]"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-[var(--bg)] hover:bg-[var(--accent)] hover:text-white"
             >
               Continue
               <ArrowRight className="h-4 w-4" />
@@ -458,7 +463,7 @@ export function ContactEnquiryBuilder() {
               <button
                 type="button"
                 onClick={() => handleSend("whatsapp")}
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-emerald-600"
               >
                 <MessageCircle className="h-4 w-4" />
                 Send via WhatsApp
@@ -466,7 +471,7 @@ export function ContactEnquiryBuilder() {
               <button
                 type="button"
                 onClick={() => handleSend("email")}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0e2245] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1e4ed8]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-[var(--bg)] shadow-xs hover:bg-[var(--accent)] hover:text-white"
               >
                 <Mail className="h-4 w-4" />
                 Send via Email

@@ -22,6 +22,7 @@ import { ServicesShowcase } from "@/components/ServicesShowcase";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ContactEnquiryBuilder } from "@/components/ContactEnquiryBuilder";
+import { Reveal } from "@/components/Reveal";
 
 const whyChooseItems = [
   {
@@ -84,56 +85,68 @@ export default function HomePage() {
 
   return (
     <>
-      {/* B. HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-[#e7e1d6] bg-[#faf8f4]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-22">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* Left Copy */}
-            <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#dfd8cc] bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e2245]">
-                <span className="h-2 w-2 rounded-full bg-[#d4892a]" />
-                Govt. Certified · Ajmer &amp; Jaipur · Est. {siteConfig.established}
+      {/* B. HERO SECTION — Balanced Studio Bento & Editorial Impact */}
+      <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--bg)]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+            {/* Left Editorial Column */}
+            <div className="flex flex-col justify-between lg:col-span-7">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--primary)] shadow-2xs">
+                  <span className="h-2 w-2 rounded-full bg-[var(--secondary)]" />
+                  Govt. Certified · Ajmer &amp; Jaipur · Est.{" "}
+                  {siteConfig.established}
+                </div>
+
+                <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-[-0.035em] text-[var(--primary)] sm:text-5xl lg:text-[3.65rem]">
+                  Smart Digital Solutions for Businesses{" "}
+                  <span className="font-serif font-normal italic text-[var(--accent)]">
+                    Ready to Grow.
+                  </span>
+                </h1>
+
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-[1.0625rem]">
+                  SAB KA HUB DIGITAL WORLD unites strategic digital marketing,
+                  website engineering, brand identity, and video production—built
+                  for businesses in Ajmer, Jaipur, India, and international
+                  markets.
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                  <Link
+                    href="/contact-us#quote"
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-7 py-3.5 text-sm font-semibold text-white shadow-sm hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
+                  >
+                    Get a Free Quote
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href="#services"
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 py-3.5 text-sm font-semibold text-[var(--primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  >
+                    Explore Services
+                  </Link>
+                  <a
+                    href={siteConfig.phoneHref}
+                    className="inline-flex items-center gap-2 px-2 py-2 text-sm font-semibold text-[var(--primary)] hover:text-[var(--accent)]"
+                  >
+                    <Phone className="h-4 w-4 text-[var(--secondary)]" />
+                    {siteConfig.phone}
+                  </a>
+                </div>
               </div>
 
-              <h1 className="mt-6 text-4xl font-bold leading-[1.12] tracking-[-0.03em] text-[#0e2245] sm:text-5xl lg:text-[3.35rem]">
-                Smart Digital Solutions for Businesses{" "}
-                <span className="font-serif font-normal italic text-[#1e4ed8]">
-                  Ready to Grow.
-                </span>
-              </h1>
-
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#364763] sm:text-lg">
-                SAB KA HUB DIGITAL WORLD delivers strategic digital marketing,
-                website design &amp; development, creative graphic branding, and
-                video production—helping businesses in Ajmer, Jaipur, India, and
-                global markets build an authoritative online presence.
-              </p>
-
-              {/* CTAs */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/contact-us#quote"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0e2245] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1e4ed8] hover:shadow-md"
-                >
-                  Get a Free Quote
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="#services"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#cfc6b8] bg-white px-7 py-3.5 text-sm font-semibold text-[#0e2245] transition hover:border-[#0e2245] hover:bg-[#f3efe8]"
-                >
-                  Explore Our Services
-                </Link>
-              </div>
-
-              {/* Verified Trust Indicators */}
-              <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#e7e1d6] pt-7 sm:grid-cols-4">
+              {/* Aligned 4-Column Trust Indicators */}
+              <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-4">
                 {siteConfig.trustIndicators.map((item) => (
-                  <div key={item.label}>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748b]">
+                  <div
+                    key={item.label}
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3"
+                  >
+                    <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]">
                       {item.label}
                     </p>
-                    <p className="mt-1 text-sm font-bold text-[#0e2245]">
+                    <p className="mt-1 text-xs font-bold text-[var(--primary)] sm:text-sm">
                       {item.value}
                     </p>
                   </div>
@@ -141,538 +154,630 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Editorial Studio Composition */}
-            <div className="lg:col-span-6">
-              <div className="relative rounded-3xl border border-[#e7e1d6] bg-white p-3 shadow-[0_24px_60px_rgba(14,34,69,0.08)]">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#f3efe8]">
+            {/* Right Studio Bento Stack */}
+            <div className="flex flex-col gap-4 lg:col-span-5">
+              {/* Primary Studio Frame */}
+              <div className="flex-1 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-2.5 shadow-[var(--shadow-card)]">
+                <div className="relative h-full min-h-[240px] overflow-hidden rounded-2xl bg-[var(--surface-elevated)]">
                   <img
                     src="/images/hero/agency-studio.jpg"
                     alt="SAB KA HUB DIGITAL WORLD creative agency studio workspace"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl border border-white/20 bg-[#14213D]/85 px-4 py-2.5 text-xs text-white backdrop-blur-md">
+                    <span className="font-semibold">
+                      Ajmer · Jaipur · Global Delivery
+                    </span>
+                    <span className="rounded-full bg-[#FF7849] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                      Studio
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Dual Aligned Bento Highlight Cards */}
+              <div className="grid grid-cols-2 gap-4">
+                <Link
+                  href="/portfolio"
+                  className="group flex flex-col justify-between rounded-2xl bg-[#14213D] p-5 text-white shadow-sm transition hover:-translate-y-0.5 dark:border dark:border-[var(--border)] dark:bg-[#191F2B]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-serif text-3xl font-bold italic text-[#FF956F]">
+                      18+
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-white/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                  </div>
+                  <div className="mt-3">
+                    <p className="text-sm font-bold">Live Client Websites</p>
+                    <p className="mt-0.5 text-xs text-white/70">
+                      Explore real projects
+                    </p>
+                  </div>
+                </Link>
+
+                <Link
+                  href="#services"
+                  className="group flex flex-col justify-between rounded-2xl bg-[#315CFF] p-5 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#2248D8]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-serif text-3xl font-bold italic">
+                      14
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-white/80 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </div>
+                  <div className="mt-3">
+                    <p className="text-sm font-bold">Growth Services</p>
+                    <p className="mt-0.5 text-xs text-white/85">
+                      SEO · Web · Branding · Ads
+                    </p>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Kinetic Brand Marquee Strip */}
+      <div className="overflow-hidden border-b border-[var(--border)] bg-[var(--surface)] py-4">
+        <div className="animate-logo-marquee flex items-center gap-10 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+          {[...clientLogos, ...clientLogos].map((c, idx) => (
+            <span
+              key={`${c.name}-${idx}`}
+              className="inline-flex items-center gap-3"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--secondary)]" />
+              <span className="text-[var(--primary)]">{c.name}</span>
+              <span className="text-[11px] opacity-70">({c.sector})</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* C. ABOUT SAB KA HUB — Aligned Editorial Split */}
+      <section className="border-b border-[var(--border)] bg-[var(--surface)] py-20 lg:py-24">
+        <Reveal>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+              {/* Left Visual Column */}
+              <div className="flex flex-col gap-4 lg:col-span-5">
+                <div className="flex-1 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-2.5">
+                  <img
+                    src="/images/about/team-collab.jpg"
+                    alt="SAB KA HUB DIGITAL WORLD team collaborating on branding and web strategy"
+                    className="h-full min-h-[280px] w-full rounded-2xl object-cover"
+                    loading="lazy"
                   />
                 </div>
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-2 py-1.5">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#d4892a]">
-                      One Connected Digital Partner
-                    </p>
-                    <p className="text-sm font-semibold text-[#0e2245]">
-                      Strategy · Design · Web Engineering · Growth
-                    </p>
-                  </div>
-                  <Link
-                    href="/portfolio"
-                    className="inline-flex items-center gap-1 rounded-full bg-[#faf8f4] px-3.5 py-1.5 text-xs font-semibold text-[#0e2245] ring-1 ring-[#e7e1d6] transition hover:bg-[#0e2245] hover:text-white"
-                  >
-                    18+ Live Client Websites
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* C. ABOUT SAB KA HUB */}
-      <section className="border-b border-slate-100 bg-white py-20 lg:py-26">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Editorial Image */}
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-3xl border border-[#e7e1d6] bg-[#faf8f4] p-2.5">
-                <img
-                  src="/images/about/team-collab.jpg"
-                  alt="SAB KA HUB DIGITAL WORLD team collaborating on branding and web strategy"
-                  className="aspect-[4/3] w-full rounded-2xl object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl border border-[#e7e1d6] bg-[#faf8f4] p-4">
-                  <p className="text-2xl font-bold text-[#0e2245]">2021</p>
-                  <p className="mt-0.5 text-xs text-[#475569]">
-                    Founded in Ajmer by Asleem Mohammad
+                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] px-6 py-4">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--secondary)]">
+                    Founded by {siteConfig.founder}
                   </p>
-                </div>
-                <div className="rounded-2xl border border-[#e7e1d6] bg-[#faf8f4] p-4">
-                  <p className="text-2xl font-bold text-[#0e2245]">2 Offices</p>
-                  <p className="mt-0.5 text-xs text-[#475569]">
-                    Ajmer &amp; Jaipur, serving India &amp; global brands
+                  <p className="mt-1 text-sm font-semibold text-[var(--primary)]">
+                    Serving Ajmer, Jaipur, India, Dubai &amp; Bahamas
                   </p>
                 </div>
               </div>
-            </div>
 
-            {/* Editorial Story */}
-            <div className="lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4892a]">
-                About SAB KA HUB
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0e2245] sm:text-4xl">
-                Empowering Businesses with Digital Excellence Since 2021
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#364763]">
-                <strong>SAB KA HUB DIGITAL WORLD</strong> is a professional
-                Digital Marketing, Web Development, Graphic Designing, UGC
-                Content, and Video Editing Agency based in{" "}
-                <strong>Ajmer and Jaipur, Rajasthan</strong>, serving businesses
-                across India and international markets including Dubai and the
-                Bahamas.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-[#364763]">
-                Founded by Asleem Mohammad during 2021 through relentless
-                self-learning and hands-on client work, the agency now unites
-                strategists, web developers, SEO specialists, graphic designers,
-                and video editors under one roof—combining strategy, technology,
-                creativity, and content for sustainable business growth.
-              </p>
+              {/* Right Storytelling Column */}
+              <div className="flex flex-col justify-between lg:col-span-7">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--secondary)]">
+                    About SAB KA HUB
+                  </p>
+                  <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--primary)] sm:text-4xl">
+                    Empowering Businesses with Digital Excellence{" "}
+                    <span className="font-serif font-normal italic text-[var(--accent)]">
+                      Since 2021.
+                    </span>
+                  </h2>
 
-              <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {[
-                  "SEO, Local SEO, Google Ads & AI SEO / GEO",
-                  "Business, WordPress & E-commerce Websites",
-                  "Logo Design, Brand Identity & Packaging",
-                  "UGC Content, Reels & Promotional Video Editing",
-                ].map((point) => (
-                  <div
-                    key={point}
-                    className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-[#faf8f4]/70 px-4 py-3 text-sm font-medium text-[#0e2245]"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1e4ed8]" />
-                    <span>{point}</span>
+                  <p className="mt-5 text-base leading-relaxed text-[var(--text)] opacity-90">
+                    <strong>SAB KA HUB DIGITAL WORLD</strong> is a professional
+                    Digital Marketing, Web Development, Graphic Designing, UGC
+                    Content, and Video Editing Agency based in{" "}
+                    <strong>Ajmer and Jaipur, Rajasthan</strong>, serving
+                    businesses across India and international markets.
+                  </p>
+                  <p className="mt-3.5 text-base leading-relaxed text-[var(--text-muted)]">
+                    Built on hands-on craftsmanship and strategic clarity, our
+                    team connects SEO, paid campaigns, custom web architecture,
+                    and visual storytelling into one accountable digital growth
+                    partner.
+                  </p>
+
+                  {/* Aligned 2x2 Capability Grid */}
+                  <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {[
+                      "SEO, Local SEO, Google Ads & AI SEO / GEO",
+                      "Business, WordPress & E-commerce Websites",
+                      "Logo Design, Brand Identity & Packaging",
+                      "UGC Content, Reels & Promotional Videos",
+                    ].map((point) => (
+                      <div
+                        key={point}
+                        className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3.5 text-sm font-medium text-[var(--primary)]"
+                      >
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                        <span>{point}</span>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/about-us"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0e2245] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1e4ed8]"
-                >
-                  Read Our Story
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/locations"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0e2245] hover:text-[#1e4ed8]"
-                >
-                  View Ajmer &amp; Jaipur Offices →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* D. SERVICES */}
-      <section
-        id="services"
-        className="border-b border-[#e7e1d6] bg-[#faf8f4] py-20 lg:py-26"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4892a]">
-                Our Digital Growth Solutions
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0e2245] sm:text-4xl">
-                Complete Digital Marketing, Web &amp; Creative Capabilities
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#475569]">
-                Everything your business needs to establish credibility, rank in
-                search and AI discovery, and convert visitors—connected under one
-                agency team.
-              </p>
-            </div>
-            <Link
-              href="/services"
-              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#cfc6b8] bg-white px-5 py-2.5 text-sm font-semibold text-[#0e2245] transition hover:border-[#0e2245]"
-            >
-              Explore All Services
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <ServicesShowcase />
-        </div>
-      </section>
-
-      {/* E. WHY CHOOSE US */}
-      <section className="border-b border-slate-100 bg-white py-20 lg:py-26">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4892a]">
-                Why Choose Us
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0e2245] sm:text-4xl">
-                One Team. Connected Digital Execution.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#475569]">
-                Rather than splitting your brand across disconnected freelancers,
-                SAB KA HUB aligns your visual identity, website architecture, SEO,
-                and paid campaigns around measurable business objectives.
-              </p>
-
-              <div className="mt-8 rounded-2xl border border-[#e7e1d6] bg-[#faf8f4] p-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0e2245]">
-                  Looking for a Digital Partner in Ajmer or Jaipur?
-                </p>
-                <p className="mt-2 text-sm text-[#475569]">
-                  Tell us what you want to build or promote and get a tailored
-                  roadmap.
-                </p>
-                <a
-                  href={siteConfig.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#0e2245] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1e4ed8]"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  Enquire on WhatsApp
-                </a>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-8">
-              {whyChooseItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.number}
-                    className="rounded-2xl border border-[#e7e1d6] bg-[#faf8f4]/50 p-6 transition hover:border-[#cfd8e6] hover:bg-white hover:shadow-sm"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#1e4ed8] ring-1 ring-[#e7e1d6]">
-                        <Icon className="h-5 w-5" />
+                {/* Aligned Stat Strip + Actions */}
+                <div className="mt-8 flex flex-col justify-between gap-6 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center">
+                  <div className="flex items-center gap-6">
+                    <div>
+                      <span className="font-serif text-3xl font-bold italic text-[var(--primary)]">
+                        2021
                       </span>
-                      <span className="font-serif text-lg font-semibold italic text-[#d4892a]">
-                        {item.number}
-                      </span>
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                        Established
+                      </p>
                     </div>
-                    <h3 className="mt-5 text-lg font-bold text-[#0e2245]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-                      {item.description}
-                    </p>
+                    <div className="h-9 w-px bg-[var(--border)]" />
+                    <div>
+                      <span className="font-serif text-3xl font-bold italic text-[var(--accent)]">
+                        02
+                      </span>
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                        Offices
+                      </p>
+                    </div>
+                    <div className="h-9 w-px bg-[var(--border)]" />
+                    <div>
+                      <span className="font-serif text-3xl font-bold italic text-[var(--secondary)]">
+                        8+
+                      </span>
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                        Industries
+                      </p>
+                    </div>
                   </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* F. PORTFOLIO / OUR WORK */}
-      <section
-        id="portfolio"
-        className="border-b border-[#e7e1d6] bg-[#faf8f4] py-20 lg:py-26"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4892a]">
-                Selected Website Projects
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0e2245] sm:text-4xl">
-                Websites We&apos;ve Helped Bring to Life
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#475569]">
-                Explore real website design and development projects built by SAB
-                KA HUB DIGITAL WORLD across renewable energy, FMCG, education,
-                hospitality, manufacturing, technology, and community sectors.
-              </p>
-            </div>
-            <Link
-              href="/portfolio"
-              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#0e2245] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1e4ed8]"
-            >
-              View Portfolio Page
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <PortfolioGrid showSearch={true} />
-        </div>
-      </section>
-
-      {/* G & I. TRUSTED CLIENTS & SECTOR SHOWCASE (NO FAKE TESTIMONIALS) */}
-      <section className="border-b border-slate-100 bg-white py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4892a]">
-              Trusted Clients &amp; Industries
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0e2245] sm:text-4xl">
-              Brands &amp; Organizations We&apos;ve Partnered With
-            </h2>
-            <p className="mt-4 text-base text-[#475569]">
-              From Ajmer and Jaipur to nationwide and international businesses, we
-              support diverse brands across digital marketing, web engineering,
-              and creative design.
-            </p>
-          </div>
-
-          {/* Client Logos Grid */}
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {clientLogos.map((client) => (
-              <div
-                key={client.name}
-                className="group flex flex-col items-center justify-center rounded-2xl border border-[#ede8df] bg-[#faf8f4]/50 p-5 text-center transition hover:border-[#cfd8e6] hover:bg-white hover:shadow-sm"
-              >
-                <div className="flex h-20 w-full items-center justify-center">
-                  <img
-                    src={client.logo}
-                    alt={`${client.name} logo`}
-                    className="max-h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                </div>
-                <p className="mt-3 text-xs font-semibold text-[#0e2245]">
-                  {client.name}
-                </p>
-                <p className="mt-0.5 text-[11px] text-[#64748b]">
-                  {client.sector}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Industries Showcase Band */}
-          <div className="mt-14 rounded-3xl border border-[#e7e1d6] bg-[#faf8f4] p-7 sm:p-10">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-              <div className="max-w-md">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1e4ed8]">
-                  Cross-Industry Experience
-                </p>
-                <h3 className="mt-2 text-2xl font-bold text-[#0e2245]">
-                  Tailored Digital Work Across 8+ Sectors
-                </h3>
-                <p className="mt-2 text-sm text-[#475569]">
-                  Every project is built around its industry&apos;s customer
-                  journey, compliance needs, and local or global search demand.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2.5 lg:max-w-xl lg:justify-end">
-                {industriesServed.map((sector) => (
-                  <span
-                    key={sector}
-                    className="rounded-full border border-[#dfd8cc] bg-white px-4 py-2 text-xs font-semibold text-[#0e2245]"
-                  >
-                    {sector}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* H. BLOG & INSIGHTS */}
-      <section className="border-b border-[#e7e1d6] bg-[#faf8f4] py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4892a]">
-                Blog &amp; Insights
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0e2245] sm:text-4xl">
-                Practical Guides &amp; Agency Perspectives
-              </h2>
-            </div>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e4ed8] hover:text-[#0e2245]"
-            >
-              Read All {blogPosts.length} Articles
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {latestPosts.map((post) => (
-              <article
-                key={post.slug}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#e7e1d6] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(14,34,69,0.07)]"
-              >
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="block aspect-[16/9] overflow-hidden bg-[#f3efe8]"
-                >
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                </Link>
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#64748b]">
-                    <span className="font-semibold text-[#1e4ed8]">
-                      {post.category}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5" />
-                      {post.formattedDate}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 text-lg font-bold leading-snug text-[#0e2245]">
+                  <div className="flex flex-wrap items-center gap-3">
                     <Link
-                      href={`/blog/${post.slug}`}
-                      className="transition hover:text-[#1e4ed8]"
+                      href="/about-us"
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-[var(--bg)] hover:bg-[var(--accent)] hover:text-white"
                     >
-                      {post.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#475569]">
-                    {post.excerpt}
-                  </p>
-                  <div className="mt-5 border-t border-slate-100 pt-4">
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0e2245] hover:text-[#1e4ed8]"
-                    >
-                      Read Article
+                      Read Our Story
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
                   </div>
                 </div>
-              </article>
-            ))}
+              </div>
+            </div>
           </div>
-        </div>
+        </Reveal>
+      </section>
+
+      {/* D. SERVICES — Numbered Rows & Sticky Studio Preview */}
+      <section
+        id="services"
+        className="border-b border-[var(--border)] bg-[var(--bg)] py-20 lg:py-24"
+      >
+        <Reveal>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--secondary)]">
+                  Our Digital Growth Solutions
+                </p>
+                <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--primary)] sm:text-4xl">
+                  Complete Digital Marketing, Web &amp; Creative Capabilities
+                </h2>
+              </div>
+              <Link
+                href="/services"
+                className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                Explore All 14 Services
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <ServicesShowcase />
+          </div>
+        </Reveal>
+      </section>
+
+      {/* F. PORTFOLIO / OUR WORK — Precision-Aligned Browser Cards */}
+      <section
+        id="portfolio"
+        className="border-b border-[var(--border)] bg-[var(--surface)] py-20 lg:py-24"
+      >
+        <Reveal>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--secondary)]">
+                  Selected Website Projects
+                </p>
+                <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--primary)] sm:text-4xl">
+                  Websites We&apos;ve Helped{" "}
+                  <span className="font-serif font-normal italic text-[var(--accent)]">
+                    Bring to Life
+                  </span>
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
+                  Explore all 18 real client websites built by SAB KA HUB DIGITAL
+                  WORLD across solar energy, FMCG, education, hospitality,
+                  manufacturing, technology, and community sectors.
+                </p>
+              </div>
+              <Link
+                href="/portfolio"
+                className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-[var(--bg)] hover:bg-[var(--accent)] hover:text-white"
+              >
+                Full Portfolio Page
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <PortfolioGrid showSearch={true} />
+          </div>
+        </Reveal>
+      </section>
+
+      {/* E. WHY CHOOSE US — Contrast Navy Manifesto + 2x3 Equal-Height Bento */}
+      <section className="border-b border-[var(--border)] bg-[var(--bg)] py-20 lg:py-24">
+        <Reveal>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+              {/* Left High-Contrast Manifesto Card */}
+              <div className="flex flex-col justify-between rounded-3xl bg-[#14213D] p-8 text-white shadow-[var(--shadow-card)] dark:border dark:border-[var(--border)] dark:bg-[#191F2B] lg:col-span-4 lg:p-10">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FF956F]">
+                    Why Choose Us
+                  </p>
+                  <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-white">
+                    One Studio. Connected Digital Execution.
+                  </h2>
+                  <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
+                    Rather than splitting your brand across disconnected
+                    freelancers, SAB KA HUB aligns your visual identity, website
+                    architecture, SEO, and paid campaigns around measurable
+                    business growth.
+                  </p>
+                </div>
+
+                <div className="mt-8 border-t border-white/15 pt-6">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-white/70">
+                    Start a Conversation
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-white">
+                    Ajmer · Jaipur · India &amp; Worldwide
+                  </p>
+                  <a
+                    href={siteConfig.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#315CFF] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2248D8]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Enquire on WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              {/* Right 2x3 Equal-Height Bento Grid */}
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
+                {whyChooseItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.number}
+                      className="flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition hover:-translate-y-0.5 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-soft)]"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent)]/12 text-[var(--accent)]">
+                            <Icon className="h-5 w-5" />
+                          </span>
+                          <span className="font-serif text-xl font-bold italic text-[var(--secondary)]">
+                            {item.number}
+                          </span>
+                        </div>
+                        <h3 className="mt-5 text-lg font-bold text-[var(--primary)]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* G & I. CLIENT SHOWCASE & INDUSTRIES SERVED */}
+      <section className="border-b border-[var(--border)] bg-[var(--surface)] py-20 lg:py-24">
+        <Reveal>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--secondary)]">
+                  Trusted Clients &amp; Partnerships
+                </p>
+                <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--primary)] sm:text-4xl">
+                  Brands &amp; Organizations We&apos;ve Partnered With
+                </h2>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
+                From Ajmer and Jaipur to nationwide and international clients,
+                we support growing businesses across digital marketing, web
+                engineering, and creative design.
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              {clientLogos.map((client) => (
+                <div
+                  key={client.name}
+                  className="group flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 text-center hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-soft)]"
+                >
+                  <div className="flex h-20 w-full items-center justify-center rounded-xl bg-white p-2.5">
+                    <img
+                      src={client.logo}
+                      alt={`${client.name} logo`}
+                      className="max-h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p className="mt-3 line-clamp-1 text-xs font-semibold text-[var(--primary)]">
+                    {client.name}
+                  </p>
+                  <p className="mt-0.5 line-clamp-1 text-[11px] text-[var(--text-muted)]">
+                    {client.sector}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12 rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-7 sm:p-10">
+              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+                <div className="max-w-md">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
+                    Cross-Industry Experience
+                  </p>
+                  <h3 className="mt-2 text-2xl font-bold text-[var(--primary)]">
+                    Tailored Digital Work Across 8+ Sectors
+                  </h3>
+                  <p className="mt-2 text-sm text-[var(--text-muted)]">
+                    Every project is built around its industry&apos;s customer
+                    journey, compliance needs, and local or global search
+                    demand.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2.5 lg:max-w-xl lg:justify-end">
+                  {industriesServed.map((sector) => (
+                    <span
+                      key={sector}
+                      className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--primary)]"
+                    >
+                      {sector}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* H. BLOG & INSIGHTS — Aligned 3-Column Editorial Magazine Grid */}
+      <section className="border-b border-[var(--border)] bg-[var(--bg)] py-20 lg:py-24">
+        <Reveal>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--secondary)]">
+                  Blog &amp; Insights
+                </p>
+                <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--primary)] sm:text-4xl">
+                  Practical Guides &amp; Agency Perspectives
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:text-[var(--secondary)]"
+              >
+                Read All {blogPosts.length} Articles
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
+              {latestPosts.map((post) => (
+                <article
+                  key={post.slug}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card)]"
+                >
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="block aspect-[16/10] overflow-hidden bg-[var(--surface-elevated)]"
+                  >
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </Link>
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                      <span className="font-semibold text-[var(--accent)]">
+                        {post.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="h-3.5 w-3.5" />
+                        {post.formattedDate}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 line-clamp-2 text-lg font-bold leading-snug text-[var(--primary)]">
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="hover:text-[var(--accent)]"
+                      >
+                        {post.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-[var(--text-muted)]">
+                      {post.excerpt}
+                    </p>
+                    <div className="mt-5 border-t border-[var(--border)] pt-4">
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] hover:text-[var(--accent)]"
+                      >
+                        Read Article
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* J. FAQ SECTION */}
-      <section className="border-b border-slate-100 bg-white py-20 lg:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4892a]">
-                Frequently Asked Questions
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0e2245] sm:text-4xl">
-                Clarity Before You Start
-              </h2>
+      <section className="border-b border-[var(--border)] bg-[var(--surface)] py-20 lg:py-24">
+        <Reveal>
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--secondary)]">
+                  Frequently Asked Questions
+                </p>
+                <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--primary)] sm:text-4xl">
+                  Clarity Before You Start
+                </h2>
+              </div>
+              <Link
+                href="/faqs"
+                className="text-sm font-semibold text-[var(--accent)] hover:text-[var(--secondary)]"
+              >
+                View All FAQs →
+              </Link>
             </div>
-            <Link
-              href="/faqs"
-              className="text-sm font-semibold text-[#1e4ed8] hover:text-[#0e2245]"
-            >
-              View All FAQs →
-            </Link>
-          </div>
 
-          <FaqAccordion items={homeFaqs} />
-        </div>
+            <FaqAccordion items={homeFaqs} />
+          </div>
+        </Reveal>
       </section>
 
       {/* K. CONTACT SECTION */}
-      <section className="bg-[#faf8f4] py-20 lg:py-26">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            {/* Left Direct Contact Info */}
-            <div className="lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4892a]">
-                Contact Our Team
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0e2245] sm:text-4xl">
-                Let&apos;s Build Your Next Digital Chapter.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#475569]">
-                Have a project in mind? Share what you want to build, improve, or
-                promote—or reach out directly via phone, WhatsApp, or email.
-              </p>
+      <section className="bg-[var(--bg)] py-20 lg:py-24">
+        <Reveal>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+              <div className="lg:col-span-5">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--secondary)]">
+                  Contact Our Team
+                </p>
+                <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--primary)] sm:text-4xl">
+                  Let&apos;s Build Your Next Digital Chapter.
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">
+                  Have a project in mind? Share what you want to build, improve,
+                  or promote—or reach out directly via phone, WhatsApp, or
+                  email.
+                </p>
 
-              <div className="mt-8 space-y-4">
-                <a
-                  href={siteConfig.phoneHref}
-                  className="flex items-center justify-between rounded-2xl border border-[#e7e1d6] bg-white p-5 transition hover:border-[#1e4ed8]"
-                >
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eff4ff] text-[#1e4ed8]">
-                      <Phone className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
-                        Call Our Team
-                      </p>
-                      <p className="text-base font-bold text-[#0e2245]">
-                        {siteConfig.phone}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#64748b]" />
-                </a>
-
-                <a
-                  href={siteConfig.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-2xl border border-[#e7e1d6] bg-white p-5 transition hover:border-emerald-600"
-                >
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                      <MessageCircle className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
-                        WhatsApp
-                      </p>
-                      <p className="text-base font-bold text-[#0e2245]">
-                        Chat with our team
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#64748b]" />
-                </a>
-
-                <a
-                  href={siteConfig.emailHref}
-                  className="flex items-center justify-between rounded-2xl border border-[#e7e1d6] bg-white p-5 transition hover:border-[#1e4ed8]"
-                >
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#faf8f4] text-[#d4892a]">
-                      <Mail className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
-                        Email Us
-                      </p>
-                      <p className="text-base font-bold text-[#0e2245]">
-                        {siteConfig.email}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#64748b]" />
-                </a>
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {siteConfig.offices.map((o) => (
-                  <div
-                    key={o.city}
-                    className="rounded-2xl border border-[#e7e1d6] bg-white p-4"
+                <div className="mt-7 space-y-3.5">
+                  <a
+                    href={siteConfig.phoneHref}
+                    className="flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 hover:border-[var(--accent)]"
                   >
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#0e2245]">
-                      {o.label}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-                      {o.address}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
+                    <div className="flex items-center gap-4">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]/12 text-[var(--accent)]">
+                        <Phone className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                          Call Our Team
+                        </p>
+                        <p className="text-base font-bold text-[var(--primary)]">
+                          {siteConfig.phone}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)]" />
+                  </a>
 
-            {/* Right Interactive 3-Step Enquiry Builder */}
-            <div className="lg:col-span-7">
-              <ContactEnquiryBuilder />
+                  <a
+                    href={siteConfig.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 hover:border-emerald-600"
+                  >
+                    <div className="flex items-center gap-4">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                        <MessageCircle className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                          WhatsApp
+                        </p>
+                        <p className="text-base font-bold text-[var(--primary)]">
+                          Chat with our team
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)]" />
+                  </a>
+
+                  <a
+                    href={siteConfig.emailHref}
+                    className="flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 hover:border-[var(--accent)]"
+                  >
+                    <div className="flex items-center gap-4">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--secondary)]/15 text-[var(--secondary)]">
+                        <Mail className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                          Email Us
+                        </p>
+                        <p className="text-base font-bold text-[var(--primary)]">
+                          {siteConfig.email}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)]" />
+                  </a>
+                </div>
+
+                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {siteConfig.offices.map((o) => (
+                    <div
+                      key={o.city}
+                      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4"
+                    >
+                      <p className="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
+                        {o.label}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
+                        {o.address}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <ContactEnquiryBuilder />
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

@@ -10,16 +10,18 @@ export const metadata: Metadata = {
 
 export default function RefundPolicyPage() {
   return (
-    <section className="bg-white py-16 lg:py-22">
+    <section className="bg-[var(--surface)] py-16 lg:py-22">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="border-b border-[#e7e1d6] pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4892a]">
+        <div className="border-b border-[var(--border)] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--secondary)]">
             Legal &amp; Compliance
           </p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#0e2245]">
+          <h1 className="mt-3 text-4xl font-bold tracking-tight text-[var(--primary)]">
             Refund &amp; Cancellation Policy
           </h1>
-          <p className="mt-3 text-sm text-[#64748b]">Last Updated: 06/03/2026</p>
+          <p className="mt-3 text-sm text-[var(--text-muted)]">
+            Last Updated: 06/03/2026
+          </p>
         </div>
 
         <div className="editorial-prose mt-10">

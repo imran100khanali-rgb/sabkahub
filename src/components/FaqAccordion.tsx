@@ -38,10 +38,10 @@ export function FaqAccordion({
                   setSelectedCategory(cat);
                   setOpenIndex(0);
                 }}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+                className={`rounded-full px-4 py-2 text-xs font-semibold ${
                   active
-                    ? "bg-[#0e2245] text-white"
-                    : "border border-[#e7e1d6] bg-[#faf8f4] text-[#364763] hover:border-[#0e2245]"
+                    ? "bg-[var(--primary)] text-[var(--bg)]"
+                    : "border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--primary)]"
                 }`}
               >
                 {cat}
@@ -51,11 +51,11 @@ export function FaqAccordion({
         </div>
       )}
 
-      <div className="divide-y divide-[#e7e1d6] border-y border-[#e7e1d6]">
+      <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
         {filtered.map((faq, idx) => {
           const isOpen = openIndex === idx;
           return (
-            <div key={faq.question} className="py-5">
+            <div key={faq.question} className="py-5 sm:py-6">
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
@@ -63,18 +63,18 @@ export function FaqAccordion({
                 aria-expanded={isOpen}
               >
                 <div>
-                  <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d4892a]">
+                  <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--secondary)]">
                     {faq.category}
                   </span>
-                  <span className="text-base font-semibold leading-snug text-[#0e2245] sm:text-lg">
+                  <span className="text-base font-semibold leading-snug text-[var(--primary)] sm:text-lg">
                     {faq.question}
                   </span>
                 </div>
                 <span
-                  className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                  className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all ${
                     isOpen
-                      ? "border-[#0e2245] bg-[#0e2245] text-white"
-                      : "border-[#dfd8cc] bg-[#faf8f4] text-[#0e2245]"
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                      : "border-[var(--border)] bg-[var(--surface)] text-[var(--primary)]"
                   }`}
                 >
                   {isOpen ? (
@@ -85,7 +85,7 @@ export function FaqAccordion({
                 </span>
               </button>
               {isOpen && (
-                <div className="mt-3 pr-10 text-sm leading-relaxed text-[#475569] sm:text-base">
+                <div className="mt-3 pr-10 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
                   {faq.answer}
                 </div>
               )}

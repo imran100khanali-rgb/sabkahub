@@ -39,10 +39,10 @@ export function BlogListClient({ posts }: { posts: BlogPost[] }) {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+                className={`rounded-full px-4 py-2 text-xs font-semibold sm:text-sm ${
                   active
-                    ? "bg-[#0e2245] text-white"
-                    : "border border-[#e7e1d6] bg-[#faf8f4] text-[#364763] hover:border-[#0e2245]"
+                    ? "bg-[var(--primary)] text-[var(--bg)]"
+                    : "border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--primary)]"
                 }`}
               >
                 {cat}
@@ -52,14 +52,14 @@ export function BlogListClient({ posts }: { posts: BlogPost[] }) {
         </div>
 
         <div className="relative w-full lg:w-72">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles..."
             aria-label="Search blog articles"
-            className="w-full rounded-full border border-[#dfd8cc] bg-white py-2.5 pl-10 pr-4 text-sm text-[#0e2245] focus:border-[#1e4ed8] focus:outline-none"
+            className="w-full rounded-full border border-[var(--border)] bg-[var(--surface)] py-2.5 pl-10 pr-4 text-sm text-[var(--primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
           />
         </div>
       </div>
@@ -69,11 +69,11 @@ export function BlogListClient({ posts }: { posts: BlogPost[] }) {
         {filtered.map((post) => (
           <article
             key={post.slug}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-[#e7e1d6] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(14,34,69,0.07)]"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card)]"
           >
             <Link
               href={`/blog/${post.slug}`}
-              className="block aspect-[16/9] overflow-hidden bg-[#f3efe8]"
+              className="block aspect-[16/9] overflow-hidden bg-[var(--surface-elevated)]"
             >
               <img
                 src={post.image}
@@ -83,8 +83,8 @@ export function BlogListClient({ posts }: { posts: BlogPost[] }) {
               />
             </Link>
             <div className="flex flex-1 flex-col p-6">
-              <div className="flex items-center justify-between gap-2 text-xs text-[#64748b]">
-                <span className="font-semibold text-[#1e4ed8]">
+              <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                <span className="font-semibold text-[var(--accent)]">
                   {post.category}
                 </span>
                 <span className="inline-flex items-center gap-1">
@@ -92,22 +92,24 @@ export function BlogListClient({ posts }: { posts: BlogPost[] }) {
                   {post.formattedDate}
                 </span>
               </div>
-              <h2 className="mt-3 text-lg font-bold leading-snug text-[#0e2245]">
+              <h2 className="mt-3 text-lg font-bold leading-snug text-[var(--primary)]">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="hover:text-[#1e4ed8]"
+                  className="hover:text-[var(--accent)]"
                 >
                   {post.title}
                 </Link>
               </h2>
-              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#475569]">
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--text-muted)]">
                 {post.excerpt}
               </p>
-              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                <span className="text-xs text-[#64748b]">{post.readTime}</span>
+              <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-4">
+                <span className="text-xs text-[var(--text-muted)]">
+                  {post.readTime}
+                </span>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#0e2245] hover:text-[#1e4ed8]"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--primary)] hover:text-[var(--accent)]"
                 >
                   Read Article
                   <ArrowUpRight className="h-4 w-4" />

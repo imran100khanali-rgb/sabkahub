@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { siteConfig } from "@/data/site";
 import { MessageCircle } from "lucide-react";
 
@@ -54,6 +55,22 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('sabkahub-theme');
+    var isDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.colorScheme = 'dark';
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.style.colorScheme = 'light';
+    }
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -94,29 +111,38 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${jakarta.variable} ${sourceSerif.variable}`}>
-      <body className="flex min-h-screen flex-col bg-white text-[#0e2245]">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${sourceSerif.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)]">
+        <ThemeProvider>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(organizationJsonLd),
+            }}
+          />
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
 
-        {/* Subtle Floating WhatsApp Quick Action */}
-        <a
-          href={siteConfig.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with SAB KA HUB on WhatsApp"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-emerald-700/20 bg-[#0e2245] px-4 py-3 text-xs font-semibold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-700"
-        >
-          <MessageCircle className="h-4 w-4 text-emerald-400" />
-          <span className="hidden sm:inline">WhatsApp Us</span>
-        </a>
+          {/* Subtle Floating WhatsApp Quick Action */}
+          <a
+            href={siteConfig.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with SAB KA HUB on WhatsApp"
+            className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--primary)] px-4 py-3 text-xs font-semibold text-[var(--bg)] shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent)] hover:text-white"
+          >
+            <MessageCircle className="h-4 w-4 text-emerald-400 dark:text-emerald-600" />
+            <span className="hidden sm:inline">WhatsApp Us</span>
+          </a>
+        </ThemeProvider>
       </body>
     </html>
   );
